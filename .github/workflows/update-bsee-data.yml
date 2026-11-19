@@ -36,10 +36,14 @@ jobs:
       - name: Download latest raw data
         run: |
           wget https://www.data.bsee.gov/Well/Files/eWellAPDRawData.zip -O data/raw/eWellAPDRawData.zip
+          wget https://www.data.bsee.gov/Well/Files/eWellWARRawData.zip -O data/raw/eWellWARRawData.zip
+          wget https://www.data.bsee.gov/Well/Files/eWellEORRawData.zip -O data/raw/eWellEORRawData.zip
 
       - name: Unzip raw data
         run: |
           unzip -o data/raw/eWellAPDRawData.zip -d data/raw/
+          unzip -o data/raw/eWellWARRawData.zip -d data/raw/
+          unzip -o data/raw/eWellEORRawData.zip -d data/raw/
 
       - name: Run 2025 wells processing script
         run: |
@@ -49,7 +53,7 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/raw/eWellAPDRawData/
+          git add -f data/raw/eWellAPDRawData/ data/raw/eWellWARRawData/ data/raw/eWellEORRawData/
           git add data/processed/gom_2025_wells.json script/process_bsee_wells.py
           git diff --quiet && git diff --staged --quiet || (
             git commit -m "Monthly update: BSEE Last 12 months APD wells ($(date +'%Y-%m-%d'))" &&

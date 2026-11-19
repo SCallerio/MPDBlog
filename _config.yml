@@ -59,6 +59,7 @@ plugins:
 header_pages:
   - about.md
   - categories.md
+  - gom-rig-tracker.md
 
 # Set to `true` to show excerpts on the homepage.
 show_excerpts: true #false
